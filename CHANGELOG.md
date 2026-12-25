@@ -8,8 +8,10 @@ Version 0.4.0.1
 
 <https://github.com/mstksg/nonempty-containers/releases/tag/v0.4.0.1>
 
-*   Support containers 0.8.1, which renamed `Data.Set.merge` to `link2`.
-    Required for GHC 9.14.2.
+*   ([#25][]) Support containers 0.8.1, which renamed `Data.Set.merge` to
+    `link2`.  Required for GHC 9.14.2. (@TeofilC)
+
+[#25]: https://github.com/mstksg/nonempty-containers/pull/25
 
 Version 0.4.0.0
 ---------------
