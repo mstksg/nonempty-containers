@@ -468,7 +468,13 @@ instance Semigroup (MergeNESet a) where
 -- | Unsafely merge two disjoint sets.  Only legal if all items in the
 -- first set are less than all items in the second set
 merge :: NESet a -> NESet a -> NESet a
-merge (NESet x1 s1) n2 = NESet x1 $ s1 `S.merge` toSet n2
+merge (NESet x1 s1) n2 = 
+  NESet x1 $ 
+#if MIN_VERSION_containers(0,8,1)
+    s1 `S.link2` toSet n2
+#else
+    s1 `S.merge` toSet n2
+#endif
 
 -- | /O(n)/. Test if the internal set structure is valid.
 valid :: Ord a => NESet a -> Bool
